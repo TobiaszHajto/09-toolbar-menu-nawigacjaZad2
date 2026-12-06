@@ -17,12 +17,14 @@ public class SummaryActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.title_summary);
 
         String order = getIntent().getStringExtra("order");
         if (order == null || order.trim().isEmpty()) {
             order = "brak danych";
         }
+
+        // Tytuł paska zależy od danych przekazanych z pierwszego ekranu.
+        setTitle(getString(R.string.title_order, order));
 
         TextView tvSummary = findViewById(R.id.tvSummary);
         tvSummary.setText(getString(R.string.summary_text, order));

@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
             shareOrder();
             return true;
         } else if (id == R.id.action_about) {
-            Toast.makeText(this, R.string.about_pending, Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, AboutActivity.class));
             return true;
         }
 
